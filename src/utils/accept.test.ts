@@ -40,6 +40,12 @@ describe('parseAccept Comprehensive Tests', () => {
       ])
     })
 
+    test('handles q=NaN and q=nan consistently', () => {
+      expect(parseAccept('text/html;q=NaN')[0].q).toBe(0)
+      expect(parseAccept('text/html;q=nan')[0].q).toBe(0)
+      expect(parseAccept('text/html;q=NAN')[0].q).toBe(0)
+    })
+
     test('a negative q does not outrank a valid one', () => {
       const result = parseAccept('application/json;q=0.9,text/html;q=-1')
       expect(result.map((x) => [x.type, x.q])).toEqual([

@@ -246,7 +246,7 @@ const parseQuality = (qVal?: string): number => {
   if (qVal === '') {
     return 1
   }
-  if (qVal === 'NaN') {
+  if (qVal.toLowerCase() === 'nan') {
     return 0
   }
 
